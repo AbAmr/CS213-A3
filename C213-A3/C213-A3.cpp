@@ -51,7 +51,7 @@ void startGame()
 		}
 		case MemoryGame:
 		{
-
+			runMemoryGame();
 			break;
 		}
 		default:
@@ -62,7 +62,6 @@ void startGame()
 
 int main()
 {
-	
+	startGame();
+	return 0;
 }
-
-	
