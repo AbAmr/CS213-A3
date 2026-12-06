@@ -28,7 +28,7 @@ short readGameChoice()
 
 	while (GameChoice < 1 || GameChoice >3)
 	{
-		cout << "\nEnter your choice \"It must be from 1 to 19\"...?\n";
+		cout << "\nEnter your choice \"It must be from 1 to 3\"...?\n";
 		cin >> GameChoice;
 	}
 
@@ -37,24 +37,33 @@ short readGameChoice()
 
 void startGame()
 {
-	int userChoice = enGameChoice(readGameChoice());
 	bool addAnotherGame = true;
+	int userChoice ;
 
 	while (addAnotherGame)
 	{
+		printGamesMenu();
+		userChoice = enGameChoice(readGameChoice()) ;
 		switch (userChoice)
 		{
 		case NumericalGame:
 		{
-
+			numericalGame::play_numerical_game();
+			cout << "\nPress enter to return to the main menu";
+			cin.ignore();
+			cin.get();
 			break;
 		}
 		case MemoryGame:
 		{
 			runMemoryGame();
+			cout << "\nPress enter to return to the main menu";
+			cin.ignore();
+			cin.get();
 			break;
 		}
-		default:
+		case enExit:
+			addAnotherGame = false;
 			break;
 		}
 	}
