@@ -65,6 +65,29 @@ namespace numericalGame
 			return (n_moves == 9 && !is_win(player));
 		}
 
+		std::vector<bgf::Move<int>> get_valid_moves(int) const override {
+			std::vector<bgf::Move<int>> valid;
+			if (n_moves >= rows * columns) return valid;
+
+			bool odd_turn = (n_moves % 2 == 0);
+
+			for (int num = 1; num <= 9; ++num) {
+				bool is_odd = (num % 2 != 0);
+				if (is_odd != odd_turn) continue;
+				if (used_nums[num]) continue;
+
+				for (int x = 0; x < rows; ++x) {
+					for (int y = 0; y < columns; ++y) {
+						if (board[x][y] == blank) {
+							valid.emplace_back(x, y, num);
+						}
+					}
+				}
+			}
+
+			return valid;
+		}
+
 		};
 
 		class numericalUI : public bgf::ConsoleUI<int>
