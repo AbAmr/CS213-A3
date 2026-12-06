@@ -65,5 +65,94 @@ namespace numericalGame
 			return (n_moves == 9 && !is_win(player));
 		}
 
-	};
-}
+		};
+
+		class numericalUI : public bgf::ConsoleUI<int>
+		{
+			public:
+
+			std::array<std::shared_ptr<bgf::Player<int>>, 2> setup_players()override{
+
+				std::string name1 = prompt_player_name("Player 1");
+				std::cout << "Choose Player 1 type (1. Human, 2. Random Computer): ";
+				int type1;
+				std::cin >> type1;
+				std::shared_ptr<bgf::Player<int>>player1;
+
+				switch (type1) {
+
+				case 1:
+					player1 = std::make_shared<bgf::Player<int>>(name1,1,bgf::PlayerType::HUMAN);
+					break;
+
+				case 2:
+					player1 = std::make_shared<bgf::RandomPlayer<int>>(name1,1);
+					break;
+
+				default:
+				while(type1 != 1 && type1 != 2){
+
+					std::cout << "Invalid choice. Choose Player 1 type (1. Human, 2. Random Computer): ";
+					std::cin >> type1;
+
+				}	
+				if(type1 == 1){
+					player1 = std::make_shared<bgf::Player<int>>(name1,1,bgf::PlayerType::HUMAN);
+				}
+				else{
+					player1 = std::make_shared<bgf::RandomPlayer<int>>(name1,1);
+
+				}
+				}
+
+				std::string name2 = prompt_player_name("Player 2");
+				std::cout << "Choose Player 2 type (1. Human, 2. Random Computer): ";
+				int type2;
+				std::cin >> type2;
+				std::shared_ptr<bgf::Player<int>>player2;
+
+				switch (type2) {
+				case 1:
+					player2 = std::make_shared<bgf::Player<int>>(name2,2,bgf::PlayerType::HUMAN);
+					break;
+
+				case 2:
+					player2 = std::make_shared<bgf::RandomPlayer<int>>(name2,2);
+					break;
+
+				default:
+				while(type2 != 1 && type2 != 2){
+
+					std::cout << "Invalid choice. Choose Player 2 type (1. Human, 2. Random Computer): ";
+					std::cin >> type2;
+
+				}	
+				if(type2 == 1){
+					player2 = std::make_shared<bgf::Player<int>>(name2,2,bgf::PlayerType::HUMAN);
+				}
+				else{
+					player2 = std::make_shared<bgf::RandomPlayer<int>>(name2,2);
+
+				}
+				}
+				std::array<std::shared_ptr<bgf::Player<int>>, 2> players = { player1, player2 };
+				return players;
+			}
+
+			std::optional<bgf::Move<int>> get_human_move(const bgf::Player<int>& player) override{
+			std::cout << "Enter your move in the format 'x y symbol' : ";
+			int x, y, symbol;
+			std::cin >> x >> y >> symbol;
+			return std::make_optional(bgf::Move<int>(x, y, symbol));
+			}
+		};
+		
+			//free function to play the game
+		inline void play_numerical_game(){
+			std::shared_ptr<NumericalBoard> board = std::make_shared<NumericalBoard>();
+			std::shared_ptr<numericalUI> ui = std::make_shared<numericalUI>();
+			std::array<std::shared_ptr<bgf::Player<int>>, 2> players = ui->setup_players();
+			bgf::GameEngine<int>game(board, players, ui);
+			game.run();
+		}
+		}
