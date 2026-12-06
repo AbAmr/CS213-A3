@@ -109,7 +109,7 @@ public:
 		std::array<std::shared_ptr<bgf::Player<char>>, 2> players = { first_player, second_player };
 		return players;
 	}
-
+	//
 	std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override {
 		std::cout << player.get_name() << " (" << player.get_symbol() << ") enter row and col: ";
 		int row, col;
