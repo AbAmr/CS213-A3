@@ -67,45 +67,63 @@ public:
 // 
 class MemoryUI : public bgf::ConsoleUI<char> {
 public:
-    MemoryUI() : bgf::ConsoleUI<char>(3) {}
+	MemoryUI() : bgf::ConsoleUI<char>(3) {}
 
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override {
-        std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+	std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override {
+		std::string first_name = prompt_player_name("Player 1");
+		std::cout << "Select type for Player 1 (1 = Human, 2 = Random Computer): ";
+		int first_type;
+		std::cin >> first_type;
 
-        std::string name1 = prompt_player_name("Player 1");
-        bgf::PlayerType type1 = prompt_player_type("Player 1");
-        if (type1 == bgf::PlayerType::RANDOM) {
-            players[0] = std::make_shared<bgf::RandomPlayer<char>>(name1, 'X');
-        }
-        else {
-            players[0] = std::make_shared<bgf::Player<char>>(name1, 'X', type1);
-        }
+		while (first_type != 1 && first_type != 2) {
+			std::cout << "Wrong input! Enter 1 for Human or 2 for Random Computer: ";
+			std::cin >> first_type;
+		}
 
-        std::string name2 = prompt_player_name("Player 2");
-        bgf::PlayerType type2 = prompt_player_type("Player 2");
-        if (type2 == bgf::PlayerType::RANDOM) {
-            players[1] = std::make_shared<bgf::RandomPlayer<char>>(name2, 'O');
-        }
-        else {
-            players[1] = std::make_shared<bgf::Player<char>>(name2, 'O', type2);
-        }
+		std::shared_ptr<bgf::Player<char>> first_player;
+		if (first_type == 1) {
+			first_player = std::make_shared<bgf::Player<char>>(first_name, 'X', bgf::PlayerType::HUMAN);
+		}
+		else {
+			first_player = std::make_shared<bgf::RandomPlayer<char>>(first_name, 'X');
+		}
 
-        return players;
-    }
+		std::string second_name = prompt_player_name("Player 2");
+		std::cout << "Select type for Player 2 (1 = Human, 2 = Random Computer): ";
+		int second_type;
+		std::cin >> second_type;
 
-    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override {
-        int row, col;
-        std::cout << player.get_name() << " (" << player.get_symbol() << ") enter row and col: ";
-        std::cin >> row >> col;
-        return bgf::Move<char>(row, col, player.get_symbol());
-    }
+		while (second_type != 1 && second_type != 2) {
+			std::cout << "Wrong input! Enter 1 for Human or 2 for Random Computer: ";
+			std::cin >> second_type;
+		}
+
+		std::shared_ptr<bgf::Player<char>> second_player;
+		if (second_type == 1) {
+			second_player = std::make_shared<bgf::Player<char>>(second_name, 'O', bgf::PlayerType::HUMAN);
+		}
+		else {
+			second_player = std::make_shared<bgf::RandomPlayer<char>>(second_name, 'O');
+		}
+
+		std::array<std::shared_ptr<bgf::Player<char>>, 2> players = { first_player, second_player };
+		return players;
+	}
+	//
+	std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override {
+		std::cout << player.get_name() << " (" << player.get_symbol() << ") enter row and col: ";
+		int row, col;
+		std::cin >> row >> col;
+		return std::make_optional(bgf::Move<char>(row, col, player.get_symbol()));
+	}
 };
 
-inline void runMemoryGame() {
-    auto board = std::make_shared<MemoryBoard>();
-    auto ui = std::make_shared<MemoryUI>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> engine(board, players, ui);
-    engine.run();
+namespace memoryGame {
+	inline void play_memory_game() {
+		std::shared_ptr<MemoryBoard> board = std::make_shared<MemoryBoard>();
+		std::shared_ptr<MemoryUI> ui = std::make_shared<MemoryUI>();
+		std::array<std::shared_ptr<bgf::Player<char>>, 2> players = ui->setup_players();
+		bgf::GameEngine<char> engine(board, players, ui);
+		engine.run();
+	}
 }

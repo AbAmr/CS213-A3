@@ -56,7 +56,7 @@ void startGame()
 		}
 		case MemoryGame:
 		{
-			runMemoryGame();
+			memoryGame::play_memory_game();
 			cout << "\nPress enter to return to the main menu";
 			cin.ignore();
 			cin.get();
