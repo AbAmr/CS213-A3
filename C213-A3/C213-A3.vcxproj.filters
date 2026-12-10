@@ -18,6 +18,9 @@
     <ClCompile Include="C213-A3.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="4x4Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NumericalGame.h">
@@ -27,6 +30,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MemoryGame.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="4x4Game.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

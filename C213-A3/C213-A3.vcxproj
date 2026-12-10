@@ -139,9 +139,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="4x4Game.cpp" />
     <ClCompile Include="C213-A3.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="4x4Game.h" />
     <ClInclude Include="BoardGame_Framework.h" />
     <ClInclude Include="MemoryGame.h" />
     <ClInclude Include="NumericalGame.h" />

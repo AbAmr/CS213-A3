@@ -1,21 +1,23 @@
 #include <iostream>
 #include "MemoryGame.h"
 #include "NumericalGame.h"
+#include "4x4Game.h"
 
 using namespace std;
 
-enum enGameChoice { NumericalGame = 1, MemoryGame , enExit };
+enum enGameChoice { Game4X4 = 7 ,NumericalGame = 10, MemoryGame = 11 , enExit = 12 };
 
 void printGamesMenu()
 {
 	system("cls");
 
 	cout << "=============================================\n";
-	cout << "\t\tGame Menu";
+	cout << "\t\tGames Menu";
 	cout << "\n=============================================\n\n";
-	cout << "[1] Numerical Tic-Tac-Toe\n";
-	cout << "[2] Memory Tic-Tac-Toe\n";
-	cout << "[3] Exit Program\n";
+	cout << "[7]  4X4 Tic-Tac-Toe\n";
+	cout << "[10] Numerical Tic-Tac-Toe\n";
+	cout << "[11] Memory Tic-Tac-Toe\n";
+	cout << "[12] Exit Program\n";
 	cout << "\n=============================================\n";
 }
 
@@ -26,9 +28,9 @@ short readGameChoice()
 	cout << "\nEnter your choice...?\n";
 	cin >> GameChoice;
 
-	while (GameChoice < 1 || GameChoice >3)
+	while (GameChoice < 1 || GameChoice >12)
 	{
-		cout << "\nEnter your choice \"It must be from 1 to 3\"...?\n";
+		cout << "\nEnter your choice \"It must be from 1 to 12\"...?\n";
 		cin >> GameChoice;
 	}
 
@@ -44,8 +46,17 @@ void startGame()
 	{
 		printGamesMenu();
 		userChoice = enGameChoice(readGameChoice()) ;
+
 		switch (userChoice)
 		{
+		case Game4X4:
+		{
+			FourByFourGame::play4x4Game();
+			cout << "\nPress enter to return to the main menu";
+			cin.ignore();
+			cin.get();
+			break;
+		}
 		case NumericalGame:
 		{
 			numericalGame::play_numerical_game();
