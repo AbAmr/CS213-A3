@@ -170,7 +170,7 @@ namespace numericalGame
 			}
 		};
 		
-			//free function to play the game
+		//free function to play the game
 		inline void play_numerical_game(){
 			std::shared_ptr<NumericalBoard> board = std::make_shared<NumericalBoard>();
 			std::shared_ptr<numericalUI> ui = std::make_shared<numericalUI>();
