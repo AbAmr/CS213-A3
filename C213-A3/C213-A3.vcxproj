@@ -143,6 +143,7 @@
     <ClCompile Include="C213-A3.cpp" />
     <ClCompile Include="FiveByFiveGame.cpp" />
     <ClCompile Include="MisereGame.cpp" />
+    <ClCompile Include="pyramidGame.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="4x4Game.h" />
@@ -151,6 +152,7 @@
     <ClInclude Include="MemoryGame.h" />
     <ClInclude Include="MisereGame.h" />
     <ClInclude Include="NumericalGame.h" />
+    <ClInclude Include="pyramidGame.h" />
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
