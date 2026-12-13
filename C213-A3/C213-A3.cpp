@@ -4,10 +4,11 @@
 #include "4x4Game.h"
 #include "FiveByFiveGame.h"
 #include "MisereGame.h"
+#include "WordGame.h"
 
 using namespace std;
 
-enum enGameChoice { Game5x5 = 3, GameMisere = 5, Game4X4 = 7, NumericalGame = 10, MemoryGame = 11, enExit = 12 };
+enum enGameChoice { Game5x5 = 3, GameWord = 4, GameMisere = 5, Game4X4 = 7, NumericalGame = 10, MemoryGame = 11, enExit = 12 };
 
 void printGamesMenu()
 {
@@ -17,6 +18,7 @@ void printGamesMenu()
 	cout << "\t\tGames Menu";
 	cout << "\n=============================================\n\n";
 	cout << "[3]  5X5 Tic-Tac-Toe\n";
+	cout << "[4]  Word Tic-Tac-Toe\n";
 	cout << "[5]  Misere Tic-Tac-Toe\n";
 	cout << "[7]  4X4 Tic-Tac-Toe\n";
 	cout << "[10] Numerical Tic-Tac-Toe\n";
@@ -56,6 +58,14 @@ void startGame()
 		case Game5x5:
 		{
 			FiveByFiveGame::play_five_by_five_game();
+			cout << "\nPress enter to return to the main menu";
+			cin.ignore();
+			cin.get();
+			break;
+		}
+		case GameWord:
+		{
+			WordGame::play_Word_game();
 			cout << "\nPress enter to return to the main menu";
 			cin.ignore();
 			cin.get();
