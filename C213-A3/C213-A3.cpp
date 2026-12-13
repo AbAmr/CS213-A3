@@ -5,10 +5,12 @@
 #include "FiveByFiveGame.h"
 #include "MisereGame.h"
 #include "WordGame.h"
+#include "DiamondGame.h"
+#include "pyramidGame.h"
 
 using namespace std;
 
-enum enGameChoice { Game5x5 = 3, GameWord = 4, GameMisere = 5, Game4X4 = 7, NumericalGame = 10, MemoryGame = 11, enExit = 12 };
+enum enGameChoice { Game5x5 = 3, GameWord = 4,GameMisere = 5, Diamond = 6, Game4X4 = 7, Pyramid = 8 , NumericalGame = 10, MemoryGame = 11, enExit = 12 };
 
 void printGamesMenu()
 {
@@ -20,7 +22,9 @@ void printGamesMenu()
 	cout << "[3]  5X5 Tic-Tac-Toe\n";
 	cout << "[4]  Word Tic-Tac-Toe\n";
 	cout << "[5]  Misere Tic-Tac-Toe\n";
+	cout << "[6]  Diamond Tic-Tac-Toe\n";
 	cout << "[7]  4X4 Tic-Tac-Toe\n";
+	cout << "[8]  Pyramid Tic-Tac-Toe\n";
 	cout << "[10] Numerical Tic-Tac-Toe\n";
 	cout << "[11] Memory Tic-Tac-Toe\n";
 	cout << "[12] Exit Program\n";
@@ -79,9 +83,25 @@ void startGame()
 			cin.get();
 			break;
 		}
+		case Diamond:
+		{
+			DiamondGame::playDiamondGame();
+			cout << "\nPress enter to return to the main menu";
+			cin.ignore();
+			cin.get();
+			break;
+		}
 		case Game4X4:
 		{
 			FourByFourGame::play4x4Game();
+			cout << "\nPress enter to return to the main menu";
+			cin.ignore();
+			cin.get();
+			break;
+		}
+		case Pyramid: 
+		{
+			PyramidGame::playPyramidGame();
 			cout << "\nPress enter to return to the main menu";
 			cin.ignore();
 			cin.get();

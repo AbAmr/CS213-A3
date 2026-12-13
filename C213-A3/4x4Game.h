@@ -6,9 +6,8 @@ namespace FourByFourGame
 {
     class FourByFourBoard : public bgf::Board<char> {
     private:
-        static const char blank = ' ';
 
-        
+        static const char blank = ' ';
 
     public:
         FourByFourBoard();
