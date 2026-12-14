@@ -29,3 +29,12 @@ public:
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };
+//free function
+ inline void play_Infinity_Game(){
+			std::shared_ptr<InfinityBoard> board = std::make_shared<InfinityBoard>();
+			std::shared_ptr<InfinityConsoleUI> ui = std::make_shared<InfinityConsoleUI>();
+			std::array<std::shared_ptr<bgf::Player<char>>, 2> players = ui->setup_players();
+			bgf::GameEngine<char>game(board, players, ui);
+			game.run();
+		}
+		
