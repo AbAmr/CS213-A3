@@ -145,12 +145,14 @@
     <ClCompile Include="FiveByFiveGame.cpp" />
     <ClCompile Include="MisereGame.cpp" />
     <ClCompile Include="pyramidGame.cpp" />
+    <ClCompile Include="SUS_Game.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="4x4Game.h" />
     <ClInclude Include="BoardGame_Framework.h" />
     <ClInclude Include="DiamondGame.h" />
     <ClInclude Include="FiveByFiveGame.h" />
+    <ClInclude Include="SUS_Game.h" />
     <ClInclude Include="MemoryGame.h" />
     <ClInclude Include="MisereGame.h" />
     <ClInclude Include="NumericalGame.h" />
