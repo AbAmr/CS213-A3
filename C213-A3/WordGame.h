@@ -32,15 +32,15 @@ namespace WordGame{
     public:
         WordRandomPlayer(const std::string& name, char symbol) : bgf::Player<char>(name, symbol,  bgf::PlayerType::RANDOM) {}
 
-        virtual std::optional<bgf::Move<char>> choose_move() override{
-        const bgf::Board<char>* board = this->get_board_ptr();
-        if(!board) return std::nullopt;
-       std::vector<bgf::Move<char>>moves = board->get_valid_moves('A');
-       if(moves.empty()) return std::nullopt;
-       std::uniform_int_distribution<char>letters('A','Z');
-       char range =letters(rng);
-       std::uniform_int_distribution<int> dist(0, moves.size()-1);
-       int index =dist(rng);
+      virtual std::optional<bgf::Move<char>> choose_move() override{
+      const bgf::Board<char>* board = this->get_board_ptr();
+      if(!board) return std::nullopt;
+      std::vector<bgf::Move<char>>moves = board->get_valid_moves('A');
+      if(moves.empty()) return std::nullopt;
+      std::uniform_int_distribution<int> letters('A', 'Z');
+      char range = static_cast<char>(letters(rng));
+      std::uniform_int_distribution<std::size_t> dist(0, moves.size() - 1);
+      std::size_t index = dist(rng);
        return bgf::Move<char>(moves[index].get_x(), moves[index].get_y(), range);
         }
 
