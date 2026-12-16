@@ -143,15 +143,22 @@
     <ClCompile Include="C213-A3.cpp" />
     <ClCompile Include="DiamondGame.cpp" />
     <ClCompile Include="FiveByFiveGame.cpp" />
+    <ClCompile Include="FourInARowGame.cpp" />
+    <ClCompile Include="InfinityGame.cpp" />
+    <ClCompile Include="MemoryGame.cpp" />
     <ClCompile Include="MisereGame.cpp" />
+    <ClCompile Include="NumericalGame.cpp" />
     <ClCompile Include="pyramidGame.cpp" />
     <ClCompile Include="SUS_Game.cpp" />
+    <ClCompile Include="WordGame.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="4x4Game.h" />
     <ClInclude Include="BoardGame_Framework.h" />
     <ClInclude Include="DiamondGame.h" />
     <ClInclude Include="FiveByFiveGame.h" />
+    <ClInclude Include="FourInARowGame.h" />
+    <ClInclude Include="InfinityGame.h" />
     <ClInclude Include="SUS_Game.h" />
     <ClInclude Include="MemoryGame.h" />
     <ClInclude Include="MisereGame.h" />

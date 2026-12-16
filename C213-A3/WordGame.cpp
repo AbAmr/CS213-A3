@@ -1,15 +1,12 @@
 #include"WordGame.h"
 #include<fstream>
 
+using namespace bgf;
+using namespace WordGame;
+using namespace std;
 
-    using namespace bgf;
-    using namespace WordGame;
-    using namespace std;
-
-    WordBoard::WordBoard():Board<char>(3,3,' ') { 
-    
-    }
-     bool WordBoard::update_board(const Move<char>& move){
+WordBoard::WordBoard() :Board<char>(3, 3, ' ') {}
+bool WordBoard::update_board(const Move<char>& move){
         int x = move.get_x();
         int y = move.get_y();
         char symbol = move.get_symbol();
@@ -25,7 +22,7 @@
         n_moves++;
         return true;
     }
-    bool WordBoard::is_valid_word(const string& word) const{
+bool WordBoard::is_valid_word(const string& word) const{
         // Implementation for checking if a word is valid
        ifstream word_file("dic.txt");
         if(!word_file.is_open()){
@@ -39,7 +36,7 @@
         }
         return false;
     }
-    bool WordBoard::has_three_in_a_line() const{
+bool WordBoard::has_three_in_a_line() const{
         
         //check rows
         for(int i=0; i<rows; i++){
@@ -97,15 +94,13 @@
         }
         return false;
      }
-     bool WordBoard::is_win(const Player<char>& player) const{
+bool WordBoard::is_win(const Player<char>& player) const{
         return has_three_in_a_line();
      }
-     bool WordBoard::is_draw(const Player<char>& player) const{
+bool WordBoard::is_draw(const Player<char>& player) const{
         return n_moves == 9 && !has_three_in_a_line();
      }
-    
-    
-     vector<Move<char>>WordBoard::get_valid_moves(char symbol) const {
+vector<Move<char>>WordBoard::get_valid_moves(char symbol) const {
         vector<Move<char>> valid_moves;
         for(int i=0; i<rows;i++){
             for(int j=0; j<columns; j++){
@@ -115,10 +110,10 @@
             }
         }
         return valid_moves;
-     }
-      //========================= WordUI =============================
-      WordUI::WordUI():ConsoleUI<char>(3) {
-    }
+     }//========================= WordUI =============================
+
+
+WordUI::WordUI() :ConsoleUI<char>(3) {}
 PlayerType prompt_word_player_type(){
 
 cout << "Choose player type (1. Human, 2. Random Computer): ";
