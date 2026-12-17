@@ -165,6 +165,12 @@ optional<Move<char>> WordUI::get_human_move(const Player<char>& player) {
     char symbol;
     cout <<  player.get_name() << "  " << "enter your move (row and column and symbol): ";
     cin >> x >> y >> symbol;
+    if (cin.fail()) {
+    cin.clear();
+    cin.ignore(1000, '\n');
+    cout << "Invalid move. Try again.\n";
+    return get_human_move(player);
+}
     return optional<Move<char>>(Move<char>(x, y, symbol));
 }
     

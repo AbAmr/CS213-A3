@@ -2,6 +2,7 @@
     using namespace bgf;
     using namespace FiveByFiveGame;
     using namespace std;
+    #include <sstream>
 
     FiveByFiveBoard::FiveByFiveBoard():Board<char>(5,5,' ') {
         
@@ -150,6 +151,7 @@ array<std::shared_ptr<bgf::Player<char>>, 2> FiveByFiveUI::setup_players(){
  }
 string name2 = prompt_player_name("Player 2");
     PlayerType type2 = prompt_5x5_player_type();
+    cin.ignore(1000, '\n');
     if (type2 == PlayerType::HUMAN) {
         players[1] = std::make_shared<Player<char>>(name2, 'O', type2);
     } else if (type2 == PlayerType::RANDOM) {
@@ -159,7 +161,19 @@ string name2 = prompt_player_name("Player 2");
   }
 optional<Move<char>> FiveByFiveUI::get_human_move(const Player<char>& player) {
     int x, y;
-    cout << player.get_name() << " (" << player.get_symbol() << "), enter your move (row and column): ";
-    cin >> x >> y;
+    string input;
+    stringstream ss;
+
+    cout << player.get_name() << " (" << player.get_symbol()
+         << "), enter your move (row and column): ";
+
+    getline(cin, input);
+    ss.str(input);
+
+    if (!(ss >> x >> y) || (ss >> input)) {
+        cout << "Invalid move. Try again.\n";
+        return get_human_move(player);
+    }
+
     return optional<Move<char>>(Move<char>(x, y, player.get_symbol()));
 }
