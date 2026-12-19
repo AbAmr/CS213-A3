@@ -7,8 +7,7 @@ using namespace bgf;
 using namespace std;
 using namespace Infinity;
 
-InfinityBoard::InfinityBoard()
-    : bgf::Board<char>(3, 3, BLANK) {
+InfinityBoard::InfinityBoard() : bgf::Board<char>(3, 3, BLANK) {
 }
 
 bool InfinityBoard::update_board(const bgf::Move<char>& move) {

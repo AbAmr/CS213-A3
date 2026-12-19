@@ -11,14 +11,6 @@ bool MemoryBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool MemoryBoard::undo_move(const bgf::Move<char>& move) {
-    int x = move.get_x();
-    int y = move.get_y();
-    if (!in_bounds(x, y) || board[x][y] == ' ') return false;
-    board[x][y] = ' ';
-    n_moves--;
-    return true;
-}
 
 bool MemoryBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
@@ -33,10 +25,6 @@ bool MemoryBoard::is_win(const bgf::Player<char>& player) const {
 
 bool MemoryBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves == 9 && !is_win(player);
-}
-
-std::unique_ptr<bgf::Board<char>> MemoryBoard::clone() const {
-    return std::make_unique<MemoryBoard>(*this);
 }
 
 std::vector<bgf::Move<char>> MemoryBoard::get_valid_moves(char symbol) const {
